@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c261d">
+<meta name="description" content="Redinn: projects, about and contact, on a Windows 7 & Linux desktop.">
+<link rel="icon" href="https://github.com/Redin00.png">
+<link rel="apple-touch-icon" href="https://github.com/Redin00.png">
+<title>Redinn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/windows.css">
+<link rel="stylesheet" href="css/themes.css">
+<script defer src="js/data.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/apps.js"></script>
+<script defer src="js/wm.js"></script>
+<script defer src="js/terminal.js"></script>
+<script defer src="js/editor.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body data-os="linux" data-wall="forest">
+
+<div class="wall" id="wall" aria-hidden="true">
+  <svg class="win7-harmony" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="h-sun" cx="62%" cy="42%" r="55%">
+        <stop offset="0" stop-color="#bdf6ff" stop-opacity=".85"/>
+        <stop offset=".35" stop-color="#3fb8ec" stop-opacity=".42"/>
+        <stop offset=".75" stop-color="#0b559e" stop-opacity=".15"/>
+        <stop offset="1" stop-color="#042652" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="h-rib1" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#1cc9ff" stop-opacity=".04"/>
+        <stop offset=".45" stop-color="#7ceeff" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
+      </linearGradient>
+      <linearGradient id="h-rib2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#48e5a8" stop-opacity=".05"/>
+        <stop offset=".5" stop-color="#8cf7d0" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#2fa7eb" stop-opacity=".04"/>
+      </linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#h-sun)"/>
+    <path d="M-120 760 C 260 540, 640 720, 1080 340 C 1320 130, 1520 120, 1740 240 L 1740 620 C 1380 420, 960 760, 460 780 C 180 790, -20 880, -120 920 Z" fill="url(#h-rib1)"/>
+    <path d="M-80 620 C 320 380, 740 590, 1220 220 C 1440 50, 1620 40, 1740 120 L 1740 310 C 1360 190, 880 570, 320 670 C 100 710, -40 760, -80 780 Z" fill="url(#h-rib2)"/>
+    <g transform="translate(860 320) scale(1.9)" opacity=".22">
+      <path fill="#fff" d="M0 14C28 2 56 4 82 14L69 59C45 50 18 48-11 58z"/>
+      <path fill="#e3faff" d="M90 17C116 27 142 26 168 15L156 60C130 70 104 71 78 61z"/>
+      <path fill="#c2f4ff" d="M-14 67C13 57 40 59 66 68L53 113C27 104 1 102-26 112z"/>
+      <path fill="#e8ffea" d="M75 70C101 80 128 79 154 68L141 113C115 123 89 124 63 114z"/>
+    </g>
+    <circle cx="940" cy="410" r="18" fill="#fff" opacity=".18"/>
+    <circle cx="1010" cy="340" r="9" fill="#d9f9ff" opacity=".25"/>
+    <circle cx="870" cy="480" r="28" fill="#8eeeff" opacity=".12"/>
+  </svg>
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+</div>
+
+<div class="boot" id="boot" role="presentation">
+  <div class="boot-in">
+    <div class="boot-win-orb" id="boot-win-orb" aria-hidden="true">
+      <svg viewBox="0 0 80 80">
+        <path fill="#f36538" d="M16 24c7-4 15-4 21 0l-4 14c-6-3-14-3-21 0z"/>
+        <path fill="#84c441" d="M41 24c7 4 15 4 22 0l-4 14c-7 4-15 4-22 0z"/>
+        <path fill="#31a8e0" d="M11 42c7-3 15-3 21 0l-4 14c-6-3-14-3-21 0z"/>
+        <path fill="#f8c22c" d="M36 42c7 4 15 4 22 0l-4 14c-7 4-15 4-22 0z"/>
+      </svg>
+    </div>
+    <div class="btitle" id="boot-title" aria-hidden="true"></div>
+    <div class="blog" id="boot-log" aria-hidden="true"></div>
+    <div class="bbar" aria-hidden="true"><i id="boot-bar"></i></div>
+    <div class="bskip" data-i18n="skip"></div>
+  </div>
+</div>
+
+<header class="topbar">
+  <span class="brand" id="brand" title="redinn"><i></i><span id="brand-name">redinn</span></span>
+  <button type="button" class="lx-act" id="lx-act" data-i18n="lxActivities"></button>
+  <div class="lx-ws" id="lx-ws" role="group" aria-label="Workspaces">
+    <button type="button" data-ws="1" aria-pressed="true">1</button>
+    <button type="button" data-ws="2" aria-pressed="false">2</button>
+    <button type="button" data-ws="3" aria-pressed="false">3</button>
+  </div>
+  <span class="top-badge" id="top-badge">GTK4</span>
+  <span class="sep"></span>
+  <div class="os-sw" id="os-sw" role="group" aria-label="Desktop style">
+    <button type="button" data-os="linux" aria-pressed="true"><span data-i18n="osLinux"></span></button>
+    <button type="button" data-os="win7" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#f36538" d="M1 2.2l6-.9v6.2H1z"/><path fill="#84c441" d="M8 1.2L15 0v7.5H8z"/><path fill="#31a8e0" d="M1 8.5h6v6.2l-6-.8z"/><path fill="#f8c22c" d="M8 8.5h7V16l-7-1z"/></svg>
+      <span data-i18n="osWin7"></span>
+    </button>
+  </div>
+  <div class="swatches" id="swatches" role="group"><span data-i18n="wallpaper"></span></div>
+  <div class="lang" id="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="it" aria-pressed="false">IT</button>
+  </div>
+  <time id="clock"></time>
+</header>
+
+<main class="desk" id="desk">
+  <div class="sel-box" id="sel-box" hidden></div>
+  <div class="desk-icons" id="desk-icons"></div>
+
+  <!-- Gadget Orologio Windows 7 in alto a destra -->
+  <div class="gadget-clock" id="gadget-clock" aria-hidden="true">
+    <button type="button" class="gad-close" id="gad-close" aria-label="Close gadget">×</button>
+    <svg viewBox="0 0 120 120">
+      <defs>
+        <radialGradient id="g-face" cx="50%" cy="35%" r="65%">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".75" stop-color="#e3ebf3"/>
+          <stop offset="1" stop-color="#b7c6d6"/>
+        </radialGradient>
+        <linearGradient id="g-rim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f2f6fa"/>
+          <stop offset=".5" stop-color="#7c8f9e"/>
+          <stop offset="1" stop-color="#35424e"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="url(#g-rim)" stroke="rgba(0,0,0,.45)" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="49" fill="url(#g-face)" stroke="#687a8c" stroke-width="1"/>
+      <g stroke="#293a4a" stroke-width="2" stroke-linecap="round">
+        <line x1="60" y1="15" x2="60" y2="21"/><line x1="60" y1="99" x2="60" y2="105"/>
+        <line x1="15" y1="60" x2="21" y2="60"/><line x1="99" y1="60" x2="105" y2="60"/>
+      </g>
+      <g stroke="#6b7e91" stroke-width="1.4" stroke-linecap="round">
+        <line x1="82" y1="21" x2="79" y2="26"/><line x1="99" y1="38" x2="94" y2="41"/>
+        <line x1="99" y1="82" x2="94" y2="79"/><line x1="82" y1="99" x2="79" y2="94"/>
+        <line x1="38" y1="99" x2="41" y2="94"/><line x1="21" y1="82" x2="26" y2="79"/>
+        <line x1="21" y1="38" x2="26" y2="41"/><line x1="38" y1="21" x2="41" y2="26"/>
+      </g>
+      <text x="60" y="38" text-anchor="middle" font-size="7" font-family="Segoe UI, sans-serif" fill="#4f6478" font-weight="600">REDINN</text>
+      <line id="gad-hr" x1="60" y1="60" x2="60" y2="34" stroke="#182533" stroke-width="3.4" stroke-linecap="round"/>
+      <line id="gad-min" x1="60" y1="60" x2="60" y2="23" stroke="#182533" stroke-width="2.2" stroke-linecap="round"/>
+      <line id="gad-sec" x1="60" y1="68" x2="60" y2="19" stroke="#d93b2e" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="3.5" fill="#182533"/>
+      <path d="M18 42 A46 46 0 0 1 102 42 A54 32 0 0 1 18 42 Z" fill="#fff" opacity=".32"/>
+    </svg>
+  </div>
+
+  <aside class="linux-conky" id="linux-conky" aria-label="System monitor">
+    <div class="ck-head">
+      <span class="ck-dot"></span>
+      <b>redinn@linux</b>
+      <button type="button" class="ck-close" id="conky-close" aria-label="Close">×</button>
+    </div>
+    <div class="ck-grid">
+      <span>KERNEL</span><b>6.12.0-zen</b>
+      <span>DE / WM</span><b>GNOME 47 / GTK4</b>
+      <span>SHELL</span><b>zsh · portfolio</b>
+      <span>UPTIME</span><b id="conky-up">00:00:01</b>
+      <span>MEM</span><b id="conky-mem">1.8 / 16 GiB</b>
+    </div>
+    <div class="ck-bar"><i id="conky-bar"></i></div>
+    <button type="button" class="ck-btn" id="conky-term">$ open terminal</button>
+  </aside>
+
+  <div class="welcome" id="welcome">
+    <div class="w-bar">
+      <div class="w-pill"><i></i><span data-i18n="eyebrow"></span></div>
+      <span class="w-bar-tag" id="w-bar-tag">Redinn</span>
+    </div>
+    <div class="w-body">
+      <h1 style="--i:0"><span data-i18n="wA"></span><span class="nm" id="w-name">Redinn</span><span data-i18n="wB"></span><span class="cursor" aria-hidden="true"></span></h1>
+      <div class="w-sub" style="--i:1" id="w-sub"></div>
+      <p style="--i:2" data-i18n="wP"></p>
+      <div class="wbtns" style="--i:3">
+        <button type="button" class="btn" data-open="w-proj" data-i18n="wBtnProj"></button>
+        <button type="button" class="btn" data-open="w-about" data-i18n="wBtnAbout"></button>
+        <button type="button" class="btn ghost" data-open="w-term" data-i18n="wBtnTerm"></button>
+      </div>
+      <div class="w-os-row" style="--i:5">
+        <button type="button" class="w-os-btn" id="w-os-btn"></button>
+        <div class="w-lang" id="w-lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="it" aria-pressed="false">IT</button>
+        </div>
+      </div>
+      <div class="down" style="--i:6" data-i18n="wDown"></div>
+    </div>
+  </div>
+
+  <section class="win term" id="w-term" hidden data-dk="dTerm" data-t="tTerm" data-t7="tTermWin7" data-ic="linear-gradient(145deg,#33463f,#0d1f19)" data-icon="term">
+    <header class="title"><b data-i18n="tTerm"></b></header>
+    <div class="body" id="t-body">
+      <div class="chips" id="chips"></div>
+      <div id="t-out" aria-live="polite"></div>
+      <form class="prompt" id="t-form" autocomplete="off">
+        <label for="t-in" id="t-prompt-lbl"><span class="p-user">visitor@redinn</span><span class="p-dim">:</span><span class="p-path">~</span><span class="p-dim">$</span></label>
+        <input id="t-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-aria="termInput">
+      </form>
+    </div>
+  </section>
+
+  <section class="win win-exp" id="w-proj" hidden data-dk="dProj" data-t="tProj" data-t7="tProjWin7" data-ic="linear-gradient(145deg,#f7bf4a,#e2821c)" data-icon="folder">
+    <header class="title"><b data-i18n="tProj"></b></header>
+    <div class="exp-nav">
+      <div class="exp-arrows" aria-hidden="true">
+        <button type="button" class="exp-nav-btn" id="exp-back" title="Back">◀</button>
+        <button type="button" class="exp-nav-btn" disabled title="Forward">▶</button>
+      </div>
+      <div class="exp-addr" id="exp-path"></div>
+      <input class="exp-search" id="proj-search" type="search" autocomplete="off">
+    </div>
+    <div class="body exp-body">
+      <div class="exp-cmd">
+        <button type="button" class="exp-cmd-btn" id="exp-org"></button>
+        <div class="filters" id="filters" role="group" data-i18n-aria="filterLabel"></div>
+        <span class="proj-count" id="proj-count"></span>
+      </div>
+      <div class="exp-split">
+        <aside class="exp-side" id="exp-side"></aside>
+        <div class="exp-main">
+          <div class="tier-bar" id="tier-bar" role="group"></div>
+          <div class="tiers-wrap" id="cards"></div>
+          <p class="ed-hint" id="proj-empty" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="w-about" hidden data-dk="dAbout" data-t="tAbout" data-t7="tAboutWin7" data-ic="linear-gradient(145deg,#52d1c6,#1f86a8)" data-icon="user">
+    <header class="title"><b data-i18n="tAbout"></b></header>
+    <div class="body" id="about-body"></div>
+  </section>
+
+  <section class="win" id="w-contact" hidden data-dk="dContact" data-t="tContact" data-t7="tContactWin7" data-ic="linear-gradient(145deg,#ff9179,#e2505c)" data-icon="mail">
+    <header class="title"><b data-i18n="tContact"></b></header>
+    <div class="body" id="contact-body"></div>
+  </section>
+
+  <section class="win win-pad" id="w-notepad" hidden data-transient="1" data-dk="dNotepad" data-t="tNotepad" data-ic="linear-gradient(145deg,#6ec2f5,#2372b8)" data-icon="notepad">
+    <header class="title"><b data-i18n="tNotepad"></b></header>
+    <div class="body">
+      <div class="np-bar">
+        <button type="button" id="np-load"></button>
+        <button type="button" id="np-copy"></button>
+        <button type="button" id="np-save"></button>
+        <button type="button" id="np-clear"></button>
+      </div>
+      <textarea id="np-area" spellcheck="false"></textarea>
+      <div class="np-foot" id="np-status"></div>
+    </div>
+  </section>
+
+  <section class="win" id="w-snake" hidden data-transient="1" data-dk="dSnake" data-t="tSnake" data-ic="linear-gradient(145deg,#76d865,#1f8545)" data-icon="snake">
+    <header class="title"><b data-i18n="tSnake"></b></header>
+    <div class="body">
+      <div class="sn-wrap">
+        <div class="sn-top">
+          <span class="sn-stat"><i id="sn-score-lbl">SCORE</i> <b id="sn-score">0</b></span>
+          <span class="sn-stat"><i id="sn-best-lbl">BEST</i> <b id="sn-best">0</b></span>
+          <button type="button" class="mini" id="sn-new"></button>
+        </div>
+        <canvas id="sn-board" width="280" height="280"></canvas>
+        <div class="sn-dpad" aria-label="Controls">
+          <button type="button" data-dir="U" aria-label="Up">▲</button>
+          <div class="sn-mid">
+            <button type="button" data-dir="L" aria-label="Left">◀</button>
+            <button type="button" data-dir="D" aria-label="Down">▼</button>
+            <button type="button" data-dir="R" aria-label="Right">▶</button>
+          </div>
+        </div>
+        <div class="sn-msg" id="sn-msg" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="w-pers" hidden data-transient="1" data-dk="dPers" data-t="tPers" data-ic="linear-gradient(145deg,#69d4ff,#1e84d6)" data-icon="pers">
+    <header class="title"><b data-i18n="tPers"></b></header>
+    <div class="body" id="pers-body"></div>
+  </section>
+
+  <section class="win" id="w-recycle" hidden data-transient="1" data-dk="dRecycle" data-t="tRecycle" data-ic="linear-gradient(145deg,#a6c9e8,#5584b0)" data-icon="recycle">
+    <header class="title"><b data-i18n="tRecycle"></b></header>
+    <div class="body" id="recycle-body"></div>
+  </section>
+
+  <section class="win" id="w-edit" hidden data-dk="dEdit" data-t="tEdit" data-ic="linear-gradient(145deg,#b9e769,#3f9f3a)" data-icon="edit">
+    <header class="title"><b data-i18n="tEdit"></b></header>
+    <div class="body" id="ed-body"></div>
+    <div class="ed-foot">
+      <div id="ed-status" role="status"></div>
+      <textarea id="ed-json" class="ed-json" readonly hidden aria-label="JSON"></textarea>
+      <button type="button" class="mini" id="ed-copy" data-i18n="edCopy"></button>
+      <button type="button" class="mini" id="ed-reset" data-i18n="edReset"></button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="ed-save" data-i18n="edSave"></button>
+    </div>
+  </section>
+
+  <div class="snap" id="snap"></div>
+
+  <div class="start-menu" id="start-menu" hidden>
+    <div class="sm-left" id="sm-left"></div>
+    <div class="sm-right" id="sm-right"></div>
+  </div>
+
+  <div class="tray-pop" id="tray-pop" hidden></div>
+  <div class="vol-pop" id="vol-pop" hidden></div>
+  <div class="clock-pop" id="clock-pop" hidden></div>
+  <div class="rofi-pop" id="rofi-pop" hidden role="dialog" aria-label="App launcher">
+    <div class="rofi-box">
+      <div class="rofi-in">
+        <span class="rofi-prompt">&gt;_</span>
+        <input type="search" id="rofi-search" autocomplete="off" spellcheck="false">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="rofi-list" id="rofi-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <nav class="dock hint" id="dock">
+    <button type="button" class="start-btn" id="start-btn" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#f36538" d="M2.5 5.2C6.5 3.3 9.5 3.6 11.4 4.8l-1.5 6.3c-2-1-4.8-1.3-8.6.4z"/>
+        <path fill="#84c441" d="M12.8 5.2c2.4 1.2 5.4 1.4 8.7-.4l-1.4 6.3c-3.1 1.6-6 1.6-8.6.4z"/>
+        <path fill="#31a8e0" d="M1.2 13c3.9-1.7 6.8-1.5 8.8-.4l-1.5 6.3c-2.1-1-4.8-1.2-8.5.4z"/>
+        <path fill="#f8c22c" d="M11.3 13c2.4 1.2 5.3 1.4 8.7-.3l-1.5 6.3c-3.1 1.5-6 1.5-8.5.3z"/>
+      </svg>
+    </button>
+    <div class="win7-tray" id="win7-tray">
+      <button type="button" class="tray-ico" id="tray-hidden" title="Hidden icons">▲</button>
+      <button type="button" class="tray-ico" id="tray-net" aria-label="Network">
+        <svg viewBox="0 0 16 16"><rect x="2" y="10" width="2" height="4" fill="currentColor" stroke="none"/><rect x="5.5" y="7.5" width="2" height="6.5" fill="currentColor" stroke="none"/><rect x="9" y="5" width="2" height="9" fill="currentColor" stroke="none"/><rect x="12.5" y="2.5" width="2" height="11.5" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button type="button" class="tray-ico" id="tray-vol" aria-label="Volume">
+        <svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" stroke="none"/><path d="M11.5 5.2a3.8 3.8 0 0 1 0 5.6M13.5 3.4a6.4 6.4 0 0 1 0 9.2" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="tray-btn" id="tray-lang">EN</button>
+      <button type="button" class="tray-clock" id="tray-clock">
+        <span id="tray-time"></span>
+        <span id="tray-date"></span>
+      </button>
+      <button type="button" class="tray-peek" id="tray-peek"></button>
+    </div>
+  </nav>
+</main>
+
+</body>
+</html>

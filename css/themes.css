@@ -1,0 +1,511 @@
+/* Tema autentico Windows 7 Aero (data-os="win7") + Effetti CRT, Aero Peek, BSOD/Panic */
+
+/* =========================================================
+   WINDOWS 7 AERO PIXEL-FAITHFUL
+   ========================================================= */
+body[data-os="win7"] {
+  --display: 'Segoe UI', 'Bricolage Grotesque', system-ui, sans-serif;
+  --green: #1b6fc2;
+  --green-d: #124e8c;
+  --paper: #f4f7fb;
+  --paper2: #e6eef8;
+  --line: #b9cadb;
+  --rad-win: 7px;
+  --rad-card: 5px;
+  padding: 0;
+  gap: 0;
+}
+
+/* Nessuna barra superiore né widget Linux in Windows 7 */
+body[data-os="win7"] .topbar,
+body[data-os="win7"] .linux-conky,
+body[data-os="win7"] .rofi-pop { display: none !important; }
+body[data-os="win7"] .desk { margin: 6px 8px 0; }
+
+/* Boot screen "Starting Windows" */
+body[data-os="win7"] .boot,
+.boot.win-boot {
+  background: radial-gradient(circle at 50% 42%, #0a203b 0%, #000000 58%);
+  font-family: var(--display);
+}
+body[data-os="win7"] .boot .boot-in,
+.boot.win-boot .boot-in { text-align: center; }
+body[data-os="win7"] .boot .boot-win-orb,
+.boot.win-boot .boot-win-orb {
+  display: grid; place-items: center; margin: 0 auto 14px; width: 88px; height: 88px;
+  filter: drop-shadow(0 0 22px rgba(70, 185, 255, .75));
+  animation: winorb 2s ease-in-out infinite;
+}
+body[data-os="win7"] .boot .boot-win-orb svg,
+.boot.win-boot .boot-win-orb svg { width: 80px; height: 80px; overflow: visible; }
+@keyframes winorb {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(70, 185, 255, .65)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 34px rgba(130, 225, 255, .95)); }
+}
+@keyframes winbar {
+  0% { transform: translateX(-60%); }
+  100% { transform: translateX(260%); }
+}
+body[data-os="win7"] .boot .btitle,
+.boot.win-boot .btitle {
+  font: 400 clamp(22px, 4vw, 30px)/1.2 var(--display); color: #eef7ff; margin-bottom: 6px;
+  text-shadow: 0 0 18px rgba(130, 215, 255, .45); letter-spacing: .01em;
+}
+body[data-os="win7"] .boot .blog,
+.boot.win-boot .blog { min-height: 1.8em; font-size: 12px; color: #8ab4d9; }
+body[data-os="win7"] .boot .bbar,
+.boot.win-boot .bbar { max-width: 220px; margin: 14px auto 0; height: 4px; background: rgba(255, 255, 255, .14); position: relative; }
+body[data-os="win7"] .boot .bbar i,
+.boot.win-boot .bbar i {
+  width: 42% !important; height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #3aa8ff 45%, #bdf0ff 70%, transparent);
+  animation: winbar 1.35s ease-in-out infinite;
+  transition: none;
+}
+body[data-os="linux"] .boot .boot-win-orb { display: none; }
+
+/* Sfondo Win 7 Harmony autentico */
+body[data-os="win7"][data-wall="aurora"] .wall {
+  background: linear-gradient(150deg, #06305e 0%, #0e5ea3 42%, #249fd6 78%, #7be6ff 100%);
+}
+body[data-os="win7"][data-wall="aurora"] .win7-harmony {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+body[data-os="win7"][data-wall="aurora"] .wall::before,
+body[data-os="win7"][data-wall="aurora"] .blob { display: none; }
+
+/* Gadget Orologio Desktop Windows 7 */
+body[data-os="win7"] .gadget-clock {
+  display: block; position: absolute; right: 12px; top: 10px; z-index: 0; width: 126px; height: 126px;
+  filter: drop-shadow(0 8px 18px rgba(0, 12, 30, .48));
+}
+.gadget-clock svg { width: 100%; height: 100%; display: block; }
+.gad-close {
+  position: absolute; right: 2px; top: 2px; width: 20px; height: 20px; border-radius: 3px;
+  background: rgba(15, 32, 52, .72); color: #fff; border: 1px solid rgba(255, 255, 255, .45);
+  cursor: pointer; font: 700 13px/1 var(--display); opacity: 0; transition: opacity .15s;
+}
+.gadget-clock:hover .gad-close { opacity: 1; }
+@media (max-width: 960px), (max-height: 540px) { body[data-os="win7"] .gadget-clock { display: none; } }
+
+/* Selezione desktop blu classica di Windows 7 */
+body[data-os="win7"] .sel-box {
+  background: rgba(51, 153, 255, .3);
+  border: 1px solid #3399ff;
+}
+
+/* Icone desktop stile Windows 7 (seleziona al 1° clic, apre al 2° clic o Invio) */
+body[data-os="win7"] .d-ico {
+  width: 82px; padding: 6px 4px; border-radius: 3px;
+}
+body[data-os="win7"] .d-ico:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(145, 210, 255, .18));
+  border-color: rgba(255, 255, 255, .48);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+body[data-os="win7"] .d-ico.selected,
+body[data-os="win7"] .d-ico:focus-visible {
+  background: linear-gradient(180deg, rgba(165, 222, 255, .48), rgba(75, 165, 240, .34));
+  border-color: rgba(155, 222, 255, .92);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .52), 0 1px 4px rgba(0, 0, 0, .25);
+  outline: none;
+}
+body[data-os="win7"] .d-ico .badge {
+  width: 46px; height: 46px; background: none !important; border: 0; box-shadow: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 12, 30, .52));
+}
+body[data-os="win7"] .d-ico svg { width: 44px; height: 44px; stroke: none; }
+body[data-os="win7"] .d-ico span:last-child {
+  background: none; border: 0; padding: 1px 3px;
+  font: 400 11.5px/1.22 var(--display); color: #fff;
+  text-shadow: 0 1px 3px #000, 0 0 5px rgba(0, 0, 0, .9);
+  white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+
+/* Cornice finestra Windows 7 Aero Glass */
+body[data-os="win7"] .win {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .04) 34%, rgba(255, 255, 255, .36) 36%, rgba(255, 255, 255, .06) 58%, rgba(255, 255, 255, .24) 100%),
+    rgba(130, 194, 242, .48);
+  -webkit-backdrop-filter: blur(15px) saturate(170%); backdrop-filter: blur(15px) saturate(170%);
+  border: 1px solid rgba(15, 40, 70, .75);
+  border-radius: 7px;
+  padding: 0 7px 7px;
+  box-shadow: 0 18px 44px rgba(3, 16, 36, .52), inset 0 0 0 1px rgba(255, 255, 255, .86);
+}
+body[data-os="win7"] .win:not(.focus) {
+  background: rgba(196, 224, 244, .42);
+  box-shadow: 0 8px 22px rgba(3, 16, 36, .26), inset 0 0 0 1px rgba(255, 255, 255, .64);
+}
+body[data-os="win7"] .win.max { padding: 0 2px 2px; height: calc(100% - 40px) !important; border-radius: 0; }
+body[data-os="win7"] .win .body {
+  background: #f5f8fc;
+  border: 1px solid rgba(25, 58, 94, .48);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .52);
+}
+body[data-os="win7"] .win.term .body { background: #0c0c0c; color: #dcdcdc; border-color: rgba(25, 58, 94, .65); }
+body[data-os="win7"] .win .ed-foot { background: #e3ecf6; border: 1px solid rgba(25, 58, 94, .48); border-top: 0; border-radius: 0 0 2px 2px; }
+
+/* Esplora risorse Win7 integrato nel vetro Aero */
+body[data-os="win7"] .win-exp .exp-nav {
+  background: none; border-bottom: 0; padding: 2px 0 7px; gap: 6px;
+}
+body[data-os="win7"] .win-exp .exp-nav-btn {
+  width: 25px; height: 25px; color: #fff; font-size: 9px;
+  border-color: rgba(16, 62, 118, .75);
+  background: linear-gradient(180deg, #86d4ff 0%, #2788db 49%, #1463b8 50%, #2686d8 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 1px 2px rgba(0, 0, 0, .28);
+}
+body[data-os="win7"] .win-exp .exp-nav-btn:disabled {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(180, 210, 235, .35));
+  color: rgba(20, 48, 78, .5); border-color: rgba(20, 52, 86, .35); opacity: 1;
+}
+body[data-os="win7"] .win-exp .exp-addr,
+body[data-os="win7"] .win-exp .exp-search {
+  background: rgba(255, 255, 255, .88); border-color: rgba(24, 62, 102, .52);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08), 0 1px 0 rgba(255, 255, 255, .55);
+}
+body[data-os="win7"] .win-exp .exp-cmd {
+  background: linear-gradient(180deg, #f7fafe 0%, #e5eef8 49%, #d8e5f4 50%, #eef4fb 100%);
+  border-bottom-color: #b5c6da;
+}
+body[data-os="win7"] .win-exp .exp-side {
+  background: #f1f5fb; border-right-color: #d6e1ee;
+}
+body[data-os="win7"] .win-exp .exp-si:hover {
+  background: linear-gradient(180deg, #f3f9ff, #dcecfc); border-color: #a9d0f2;
+}
+body[data-os="win7"] .win-exp .exp-si.on {
+  background: linear-gradient(180deg, #eaf5ff, #cde6fc); border-color: #84bae8;
+}
+
+/* Barra del titolo Win7 + Capsula Tasti Aero */
+body[data-os="win7"] .title {
+  background: none; border-bottom: 0; padding: 5px 1px 6px 3px; gap: 6px;
+}
+body[data-os="win7"] .title::after { display: none; }
+body[data-os="win7"] .win-ico { order: 1; width: 17px; height: 17px; opacity: 1; }
+body[data-os="win7"] .win-ico svg { width: 16px; height: 16px; stroke: none; }
+body[data-os="win7"] .title b {
+  order: 2; text-align: left; color: #091828; font-family: var(--display); font-weight: 400; font-size: 12.5px;
+  text-shadow: 0 0 8px #fff, 0 0 14px #fff, 0 0 4px rgba(255, 255, 255, .95);
+}
+body[data-os="win7"] .term .title b { color: #091828; }
+body[data-os="win7"] .lights {
+  order: 3; width: auto; gap: 0; margin-top: -6px;
+  border: 1px solid rgba(18, 46, 78, .75); border-top: 0; border-radius: 0 0 5px 5px; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+}
+body[data-os="win7"] .lights button {
+  width: 28px; height: 19px; border-radius: 0; border: 0;
+  border-left: 1px solid rgba(255, 255, 255, .52);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .64) 0%, rgba(215, 234, 250, .28) 49%, rgba(162, 202, 234, .46) 50%, rgba(196, 224, 246, .52) 100%);
+  color: #16304a; box-shadow: none;
+}
+body[data-os="win7"] .lights button svg { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .72)); }
+body[data-os="win7"] .lights button:first-child { border-left: 0; }
+body[data-os="win7"] .lights [data-act="min"] { order: 1; }
+body[data-os="win7"] .lights [data-act="max"] { order: 2; }
+body[data-os="win7"] .lights [data-act="close"] {
+  order: 3; width: 46px; color: #fff;
+  background: linear-gradient(180deg, #f3a69e 0%, #e06155 49%, #c9372a 50%, #dc584c 100%);
+}
+body[data-os="win7"] .lights [data-act="close"] svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .55)); }
+body[data-os="win7"] .lights button:hover {
+  filter: none;
+  background: linear-gradient(180deg, rgba(235, 250, 255, .9) 0%, rgba(155, 222, 255, .65) 49%, rgba(75, 175, 240, .82) 50%, rgba(130, 208, 252, .85) 100%);
+  box-shadow: inset 0 0 8px rgba(150, 225, 255, .95);
+}
+body[data-os="win7"] .lights [data-act="close"]:hover {
+  background: linear-gradient(180deg, #ffbeb8 0%, #f26457 49%, #d82b1d 50%, #ef4f42 100%);
+  box-shadow: 0 0 12px rgba(255, 75, 60, .85);
+}
+body[data-os="win7"] .win:not(.focus) .lights button {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(215, 232, 245, .28));
+  color: #36526d; filter: none;
+}
+
+/* Aero Peek */
+body.peek .win {
+  opacity: .12 !important;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .88) !important;
+}
+
+/* Getting Started / Welcome Center stile Windows 7 */
+body[data-os="win7"] .welcome {
+  background: rgba(130, 194, 242, .52);
+  border: 1px solid rgba(18, 46, 78, .75);
+  border-radius: 7px; padding: 0 7px 7px;
+  box-shadow: 0 22px 58px rgba(2, 14, 34, .58), inset 0 0 0 1px rgba(255, 255, 255, .82);
+}
+body[data-os="win7"] .w-bar {
+  background: none; border-bottom: 0; padding: 6px 6px 6px 4px; color: #091828;
+  text-shadow: 0 0 8px #fff, 0 0 12px #fff;
+}
+body[data-os="win7"] .w-pill { color: #091828; font-weight: 600; }
+body[data-os="win7"] .w-pill i { border-radius: 50%; background: #1b6fc2; box-shadow: 0 0 6px #58c0ff; }
+body[data-os="win7"] .w-body {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 100%);
+  color: #162638; border: 1px solid rgba(25, 58, 94, .48); border-radius: 2px;
+}
+body[data-os="win7"] .welcome h1 .nm, body[data-os="win7"] .w-sub { color: #1562b0; }
+body[data-os="win7"] .cursor { background: #1562b0; }
+body[data-os="win7"] .w-stack span {
+  background: #e8f1fa; border-color: #b7cde2; color: #16324f;
+}
+body[data-os="win7"] .btn {
+  background: linear-gradient(180deg, #86d6ff 0%, #3aa3e8 49%, #1d7ec4 50%, #339de0 100%);
+  border-color: #16598f; color: #fff; border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 1px 3px rgba(0, 0, 0, .22);
+}
+body[data-os="win7"] .btn.ghost {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f4f9 49%, #dde6f2 50%, #eaf0f8 100%);
+  border-color: #93abc4; color: #162638;
+}
+body[data-os="win7"] .btn.ghost:hover { background: linear-gradient(180deg, #ffffff, #d5e8fa); border-color: #3c8ad6; }
+body[data-os="win7"] .w-os-btn {
+  background: #edf4fc; border-color: #9cb8d4; color: #154373;
+}
+body[data-os="win7"] .w-os-btn:hover {
+  background: #dcecfc; border-color: #3c8ad6;
+}
+body[data-os="win7"] .w-lang { border-color: #9cb8d4; background: #edf4fc; }
+body[data-os="win7"] .w-lang button { color: #154373; }
+body[data-os="win7"] .w-lang button:hover { background: #dcecfc; }
+body[data-os="win7"] .w-lang button[aria-pressed="true"] { background: #1b6fc2; color: #fff; }
+
+/* Windows 7 Superbar (Taskbar icon-tiles come win7 reale!) */
+body[data-os="win7"] .dock {
+  left: 0; right: 0; bottom: 0; transform: none;
+  width: 100%; height: 40px;
+  justify-content: flex-start; align-items: center; gap: 4px; padding: 0 0 0 6px;
+  border-radius: 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .62);
+  background: linear-gradient(180deg, rgba(110, 175, 228, .55) 0%, rgba(22, 62, 108, .78) 45%, rgba(10, 34, 68, .92) 100%);
+  box-shadow: 0 -4px 18px rgba(0, 12, 30, .42), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+body[data-os="win7"] .start-btn {
+  display: grid; place-items: center;
+  width: 42px; height: 42px; margin-top: -4px; border-radius: 50%; border: 1px solid rgba(8, 32, 64, .88);
+  padding: 0; cursor: pointer; flex: none; margin-right: 6px;
+  background:
+    radial-gradient(ellipse 68% 45% at 50% 18%, rgba(255, 255, 255, .82), transparent 70%),
+    radial-gradient(circle at 50% 62%, #4cd0ff 0%, #106ac0 55%, #042447 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .55), inset 0 1px 2px rgba(255, 255, 255, .92);
+  transition: transform .14s, filter .14s, box-shadow .14s;
+}
+body[data-os="win7"] .start-btn:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 18px rgba(95, 205, 255, 1), inset 0 1px 2px rgba(255, 255, 255, .95);
+}
+body[data-os="win7"] .start-btn:active { transform: scale(.94); }
+body[data-os="win7"] .start-btn svg { width: 21px; height: 21px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+
+body[data-os="win7"] .dk {
+  width: 56px !important; height: 38px !important;
+  display: grid; place-items: center; padding: 0;
+  border-radius: 3px; border: 1px solid transparent;
+  transition: background .14s, border-color .14s, box-shadow .14s;
+}
+body[data-os="win7"] .dk:hover {
+  background: radial-gradient(circle at 50% 90%, rgba(110, 210, 255, .52), rgba(255, 255, 255, .14) 70%);
+  border-color: rgba(255, 255, 255, .52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+body[data-os="win7"] .dk.open {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(165, 215, 250, .12) 50%, rgba(255, 255, 255, .2));
+  border-color: rgba(255, 255, 255, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+body[data-os="win7"] .dk.active-win {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(190, 232, 255, .26) 50%, rgba(255, 255, 255, .36));
+  border-color: rgba(255, 255, 255, .78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 1px 6px rgba(0, 0, 0, .3);
+}
+body[data-os="win7"] .dk.open::after { display: none; }
+body[data-os="win7"] .dk::before {
+  bottom: calc(100% + 6px); background: rgba(244, 248, 253, .95); color: #162638;
+  border: 1px solid rgba(25, 58, 94, .65); font-family: var(--display);
+}
+body[data-os="win7"] .dk .ico {
+  width: 28px; height: 28px; background: none !important; border: 0; box-shadow: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .55));
+}
+body[data-os="win7"] .dk .ico svg { width: 28px; height: 28px; stroke: none; }
+body[data-os="win7"] .dk .dk-lbl { display: none; }
+
+/* System Tray Win7 a destra */
+body[data-os="win7"] .win7-tray {
+  display: flex; align-items: center; gap: 2px; margin-left: auto; height: 100%; padding-left: 4px;
+}
+.tray-btn {
+  background: none; border: 1px solid transparent; border-radius: 3px;
+  color: #fff; font: 400 11.5px var(--display); padding: 3px 6px; cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .75);
+}
+.tray-btn:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .36); }
+.tray-ico {
+  background: none; border: 1px solid transparent; border-radius: 3px; padding: 4px 5px; cursor: pointer;
+  color: #eef7ff; display: grid; place-items: center; font-size: 9px;
+}
+.tray-ico:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .36); }
+.tray-ico svg { width: 15px; height: 15px; }
+.tray-clock {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: none; border: 1px solid transparent; border-radius: 3px; padding: 2px 8px;
+  color: #fff; cursor: pointer; font: 400 11px/1.18 var(--display); text-shadow: 0 1px 2px rgba(0, 0, 0, .75);
+}
+.tray-clock:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .35); }
+.tray-peek {
+  width: 14px; height: 100%; padding: 0; cursor: pointer; flex: none; margin-left: 3px;
+  border: 0; border-left: 1px solid rgba(255, 255, 255, .58);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .1));
+  box-shadow: inset 1px 0 0 rgba(0, 0, 0, .32);
+}
+.tray-peek:hover { background: rgba(255, 255, 255, .45); }
+
+/* Menu Start Windows 7 */
+body[data-os="win7"] .start-menu {
+  display: grid; grid-template-columns: 1.45fr 1fr; gap: 6px;
+  position: absolute; left: 4px; bottom: 42px; z-index: 100002; width: min(410px, calc(100% - 8px));
+  padding: 8px; border-radius: 7px 7px 0 0;
+  background: linear-gradient(180deg, rgba(42, 96, 154, .92), rgba(14, 40, 74, .95));
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, .64);
+  box-shadow: 0 18px 46px rgba(0, 10, 26, .68), inset 0 1px 0 rgba(255, 255, 255, .65);
+  color: #fff;
+}
+.sm-left {
+  background: #fff; color: #162638; border-radius: 4px; padding: 6px; min-width: 0;
+  display: flex; flex-direction: column; gap: 4px;
+  border: 1px solid rgba(10, 30, 52, .45);
+}
+.sm-list { display: flex; flex-direction: column; gap: 2px; flex: 1; max-height: 290px; overflow: auto; }
+.sm-list button {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  background: none; border: 1px solid transparent; border-radius: 3px; padding: 5px 7px; cursor: pointer;
+  font: 500 12.5px var(--display); color: #162638;
+}
+.sm-list button:hover { background: linear-gradient(180deg, #eff7fe, #d4e8fb); border-color: #8ebce6; }
+.sm-dot { width: 26px; height: 26px; display: grid; place-items: center; flex: none; }
+.sm-dot svg { width: 24px; height: 24px; stroke: none; }
+.sm-empty { padding: 12px 8px; font-size: 12px; color: #677b8f; text-align: center; }
+.sm-search-wrap { border-top: 1px solid #d7e2ee; padding-top: 6px; margin-top: 2px; }
+.sm-search {
+  width: 100%; padding: 5px 8px; font: italic 12px var(--display); color: #162638;
+  border: 1px solid #8ea8c2; border-radius: 2px; background: #f8fbff;
+}
+.sm-search:focus { font-style: normal; outline: 1px solid #358ae0; }
+
+.sm-right { display: flex; flex-direction: column; gap: 3px; padding: 2px 4px; font-size: 12.5px; position: relative; min-width: 0; }
+.sm-user { display: flex; align-items: center; gap: 9px; padding: 0 4px 10px; margin-top: -18px; }
+.sm-ava {
+  width: 48px; height: 48px; border-radius: 5px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(145deg, #9ce6ff, #1c78c2);
+  border: 2px solid rgba(255, 255, 255, .92); box-shadow: 0 5px 14px rgba(0, 0, 0, .5); font-weight: 700; font-size: 20px;
+}
+.sm-right button {
+  width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 3px;
+  padding: 5px 8px; color: #eef7ff; cursor: pointer; font: 400 12px var(--display);
+}
+.sm-right button:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .12));
+  border-color: rgba(255, 255, 255, .42);
+}
+.sm-sep { border: 0; border-top: 1px solid rgba(255, 255, 255, .2); margin: 4px 2px; }
+.sm-foot { display: flex; gap: 4px; margin-top: auto; padding-top: 6px; }
+.sm-foot .sm-boot {
+  flex: 1; width: auto; min-width: 0;
+  text-align: center; padding: 5px 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .1));
+  border-color: rgba(255, 255, 255, .44);
+}
+.sm-foot .sm-bsod { flex: 0 0 auto; width: auto; font-size: 11px; opacity: .85; padding: 5px 7px; }
+
+/* Flyout Calendario, Volume e Icone Nascoste */
+body[data-os="win7"] .clock-pop,
+body[data-os="win7"] .tray-pop,
+body[data-os="win7"] .vol-pop {
+  display: block; position: absolute; right: 8px; bottom: 44px; z-index: 100002;
+  padding: 12px; border-radius: 7px;
+  background: rgba(244, 248, 253, .96); color: #162638;
+  border: 1px solid rgba(24, 58, 94, .65);
+  box-shadow: 0 14px 34px rgba(0, 12, 28, .48), inset 0 0 0 1px rgba(255, 255, 255, .85);
+}
+body[data-os="win7"] .clock-pop { width: 244px; }
+body[data-os="win7"] .tray-pop { right: 92px; width: 170px; padding: 6px; }
+body[data-os="win7"] .tray-pop button {
+  display: block; width: 100%; text-align: left; background: none; border: 1px solid transparent;
+  padding: 5px 8px; border-radius: 3px; cursor: pointer; font: 400 12px var(--display); color: #162638;
+}
+body[data-os="win7"] .tray-pop button:hover { background: #dcecfc; border-color: #93c1e8; }
+body[data-os="win7"] .vol-pop { right: 56px; width: 220px; }
+.vp-head { font-weight: 600; font-size: 12px; margin-bottom: 8px; }
+.vp-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.vp-row input { flex: 1; }
+.vp-val { font: 600 12px var(--mono); min-width: 34px; text-align: right; color: #1b6fc2; }
+
+.cp-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 12.5px; }
+.cp-head span { font: 600 12px var(--mono); color: #1b6fc2; }
+.cp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 11.5px; }
+.cp-grid i { font-style: normal; font-weight: 700; color: #5b7289; padding-bottom: 4px; }
+.cp-grid span { padding: 4px 0; border-radius: 3px; }
+.cp-grid span.today { background: #1b6fc2; color: #fff; font-weight: 700; }
+
+/* Mobile Win 7 */
+@media (max-width: 759px) {
+  body[data-os="win7"] .desk { margin: 4px 4px 0; }
+  body[data-os="win7"] .dock { padding: 0 0 0 4px; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  body[data-os="win7"] .dock::-webkit-scrollbar { display: none; }
+  body[data-os="win7"] .start-btn { width: 38px; height: 38px; margin-right: 3px; }
+  body[data-os="win7"] #tray-net,
+  body[data-os="win7"] #tray-vol,
+  body[data-os="win7"] .tray-peek { display: none; }
+  body[data-os="win7"] .dk { width: 38px !important; height: 36px !important; flex: none; }
+  body[data-os="win7"] .win,
+  body[data-os="win7"] .win.max { bottom: 44px !important; height: auto !important; border-radius: 6px; }
+  body[data-os="win7"] .lights [data-act="close"] { width: 32px; }
+  body[data-os="win7"] .welcome { bottom: auto !important; max-height: calc(100% - 54px); border-radius: 6px; }
+  body[data-os="win7"] .start-menu { width: calc(100% - 8px); grid-template-columns: 1.25fr 1fr; padding: 6px; gap: 5px; }
+  body[data-os="win7"] .sm-list button, body[data-os="win7"] .sm-right button { font-size: 11.5px; padding: 4px 5px; }
+  body[data-os="win7"] .sm-ava { width: 38px; height: 38px; font-size: 16px; }
+  body[data-os="win7"] .sm-search { font-size: 16px; }
+  body[data-os="win7"] .clock-pop, body[data-os="win7"] .tray-pop { right: 4px; bottom: 44px; max-width: calc(100vw - 8px); }
+  .sm-user { margin-top: 0; }
+}
+@media (max-width: 380px) {
+  body[data-os="win7"] #tray-date { display: none; }
+}
+
+/* =========================================================
+   EASTER EGGS: CRT SCANLINES, SHAKE & BSOD / KERNEL PANIC
+   ========================================================= */
+body.crt::after {
+  content: ""; position: fixed; inset: 0; z-index: 250000; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .14) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .38) 100%);
+}
+body.crt .win, body.crt .welcome { text-shadow: 0 0 1px rgba(140, 255, 190, .25); }
+
+@keyframes shake {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(6px, -3px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
+.win.shake { animation: shake .36s ease; }
+
+.panic {
+  position: fixed; inset: 0; z-index: 300000;
+  display: grid; place-items: center; padding: 28px;
+  background: #0a349c; color: #f4f8ff;
+  font-family: var(--mono); cursor: pointer;
+}
+.panic.linux { background: #101613; color: #e2f5e8; }
+.panic-in { width: min(640px, 100%); }
+.panic h2 { margin: 0 0 14px; font-size: clamp(22px, 4vw, 34px); }
+.panic pre { white-space: pre-wrap; margin: 0 0 18px; font-size: 13px; line-height: 1.6; }
+.panic p { opacity: .82; font-size: 12px; }

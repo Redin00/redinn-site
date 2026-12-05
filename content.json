@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "name": "Redinn",
+  "role": {
+    "en": "Developer and IT Enthusiast",
+    "it": "Sviluppatore e Appassionato IT"
+  },
+  "place": {
+    "en": "Italy",
+    "it": "Italia"
+  },
+  "bio": {
+    "en": [
+      "Hi, I'm Redinn. I'm a big IT Enthusiast that likes to build anything he likes, just for fun.",
+      "I recently graduated at high school in the IT field, though most of the stuff I know was learnt by myself.",
+      "As of today, everything I build is AI-written or AI-assisted, since I think that coding manually in today's world is a \"loss\" of time. Anyway, some time ago (before the big AI era) I built different tools/learning projects entirely by myself, by learning the basis of programming and programming languages, such as C, C#, Java, Rust, Python, and a lil bit of others.",
+      "I like experimenting on everything that arouses my curiosity and can help people. Feel free to reach me at prognitored@proton.me for any question!"
+    ],
+    "it": [
+      "Ciao, sono Redinn. Sono un grande appassionato di informatica a cui piace creare qualsiasi cosa piaccia, solo per divertimento.",
+      "Mi sono diplomato da poco al liceo con indirizzo informatico, anche se la maggior parte di ciò che so l’ho imparato da autodidatta.",
+      "Ad oggi, tutto ciò che creo è scritto dall'IA o assistito in gran parte da essa, poiché ritengo che programmare manualmente al giorno d’oggi sia una “perdita” di tempo. Ad ogni modo, qualche tempo fa (prima della grande era dell’IA) ho realizzato diversi strumenti e progetti didattici interamente da solo, imparando le basi della programmazione e dei linguaggi di programmazione, come C, C#, Java, Rust, Python e un po’ di altri.",
+      "Mi piace sperimentare su tutto ciò che suscita la mia curiosità e che può aiutare le persone. Non esitate a contattarmi all’indirizzo prognitored@proton.me per qualsiasi domanda!"
+    ]
+  },
+  "stack": [
+    "JavaScript",
+    "Python",
+    "Linux/Shell"
+  ],
+  "email": "prognitored@proton.me",
+  "github": "github.com/Redin00",
+  "linkedin": "",
+  "projects": [
+    {
+      "dir": "world-cams",
+      "year": 2026,
+      "tier": "favorite",
+      "tag": [
+        "Python",
+        "HTML + CSS"
+      ],
+      "link": "github.com/Redin00/world-cams",
+      "desc": {
+        "en": "Access unprotected cams from all around the world, thanks to shodan API and misconfigurations/vulnerabilities.",
+        "it": "Accedi a videocamere non protette sparse nel mondo, grazie all'integrazione con l'API shodan e misconfigurazioni/vulnerabilità."
+      }
+    },
+    {
+      "dir": "RebornZappr",
+      "year": 2026,
+      "tier": "favorite",
+      "tag": [
+        "Javascript",
+        "HTML + CSS",
+        "Python"
+      ],
+      "link": "github.com/Redin00/RebornZappr",
+      "desc": {
+        "en": "Fork of an existing project, which goal is to be able to watch all IPTV channels around the world.",
+        "it": "Fork di un progetto già esistente, il cui scopo è di poter vedere tutti i canali tramite IPTV di tutto il mondo."
+      }
+    },
+    {
+      "dir": "BT-TagTeam-Web",
+      "year": 2026,
+      "tier": "favorite",
+      "tag": [
+        "C",
+        "C++",
+        "Python",
+        "+ Others"
+      ],
+      "link": "github.com/Redin00/BT-TagTeam-Web",
+      "desc": {
+        "en": "Porting of the famous Dragon Ball Budokai Tenkaichi 3 game playable through web browser, with the tag team mod, in order to play with more people at the same time. ",
+        "it": "Porting del famoso gioco Dragon Ball Budokai Tenkaichi 3, giocabile direttamente da browser, con aggiunta la tag team mod, per poter giocare con più persone allo stesso momento."
+      }
+    },
+    {
+      "dir": "notes-bot",
+      "year": 2026,
+      "tier": "minor",
+      "tag": [
+        "Python",
+        "API"
+      ],
+      "link": "github.com/yourname/notes-bot",
+      "desc": {
+        "en": "Bot that collects your notes and sorts them by topic.",
+        "it": "Bot che raccoglie gli appunti e li ordina per argomento."
+      }
+    }
+  ]
+}
