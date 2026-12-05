@@ -678,7 +678,7 @@
           startMenu.hidden = false;
           startBtn.setAttribute('aria-expanded', 'true');
           var s = $('#sm-search');
-          if (s) { s.value = ''; populateStartList(''); setTimeout(function () { s.focus(); }, 20); }
+          if (s) { s.value = ''; populateStartList(''); if (!isMobile()) setTimeout(function () { s.focus(); }, 20); }
         }
       });
     }
