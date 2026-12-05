@@ -263,7 +263,7 @@ button { font: inherit; color: inherit; }
 /* Welcome / MOTD Card */
 .welcome {
   position: absolute; left: 50%; top: 43%; transform: translate(-50%, -50%); z-index: 2;
-  width: min(690px, calc(100% - 24px)); text-align: left; color: var(--glass-fg);
+  width: min(800px, calc(100% - 32px)); text-align: left; color: var(--glass-fg);
   background: rgba(10, 32, 23, .72);
   -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, .16); border-radius: 22px;
@@ -277,29 +277,29 @@ button { font: inherit; color: inherit; }
 .welcome.moved.away { transform: translateY(10px) scale(.97); }
 .w-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 9px 18px; background: rgba(255, 255, 255, .05);
+  padding: 11px 22px; background: rgba(255, 255, 255, .05);
   border-bottom: 1px solid rgba(255, 255, 255, .09);
-  font: 500 11.5px var(--mono); color: var(--term-dim);
+  font: 500 12.5px var(--mono); color: var(--term-dim);
   cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
 }
 .w-bar.drag { cursor: grabbing; }
 .w-pill { display: inline-flex; align-items: center; gap: 7px; color: var(--lime); }
 .w-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px var(--lime); }
-.w-body { padding: 28px 32px 26px; }
-.welcome h1 { margin: 0 0 8px; font: 700 clamp(30px, 5vw, 48px)/1.08 var(--display); text-wrap: balance; }
+.w-body { padding: 34px 40px 32px; }
+.welcome h1 { margin: 0 0 10px; font: 700 clamp(36px, 5.4vw, 56px)/1.06 var(--display); text-wrap: balance; }
 .welcome h1 .nm { color: var(--lime); }
 .cursor { display: inline-block; width: .48ch; height: .82em; margin-left: 6px; background: var(--lime); vertical-align: -.08em; animation: blink 1s steps(2) infinite; }
-.w-sub { font: 500 13px var(--mono); color: var(--term-acc); margin-bottom: 16px; }
-.welcome p { max-width: 54ch; margin: 0 0 18px; font-size: 15.5px; opacity: .92; }
+.w-sub { font: 500 14.5px var(--mono); color: var(--term-acc); margin-bottom: 18px; }
+.welcome p { max-width: 58ch; margin: 0 0 22px; font-size: 17px; line-height: 1.65; opacity: .92; }
 .w-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
 .w-stack span {
   font: 500 11.5px var(--mono); padding: 3px 11px; border-radius: 999px;
   background: rgba(117, 223, 168, .11); border: 1px solid rgba(117, 223, 168, .24); color: var(--glass-fg);
 }
-.wbtns { display: flex; flex-wrap: wrap; gap: 9px; }
+.wbtns { display: flex; flex-wrap: wrap; gap: 11px; }
 .btn {
-  border: 1px solid var(--lime); border-radius: 999px; padding: 9px 20px; cursor: pointer;
-  background: var(--lime); color: #0a2217; font: 700 13.5px var(--display);
+  border: 1px solid var(--lime); border-radius: 999px; padding: 11px 24px; cursor: pointer;
+  background: var(--lime); color: #0a2217; font: 700 15px var(--display);
   box-shadow: 0 6px 18px rgba(181, 230, 98, .24);
   transition: transform .14s, background-color .14s, box-shadow .14s;
 }
@@ -310,28 +310,28 @@ button { font: inherit; color: inherit; }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: none; }
 .btn.ghost:hover { background: rgba(255, 255, 255, .17); }
-.w-os-row { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.w-os-row { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .w-os-btn {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 17px; border-radius: 999px; cursor: pointer;
   background: rgba(117, 223, 168, .12); border: 1px solid rgba(117, 223, 168, .32);
-  color: var(--term-acc); font: 600 12px var(--mono);
+  color: var(--term-acc); font: 600 13px var(--mono);
   transition: background .14s, border-color .14s, transform .12s;
 }
 .w-os-btn:hover { background: rgba(117, 223, 168, .22); transform: translateY(-1px); }
-.w-os-btn svg { width: 14px; height: 14px; flex: none; }
+.w-os-btn svg { width: 15px; height: 15px; flex: none; }
 .w-lang {
   display: inline-flex; padding: 2px; border: 1px solid rgba(117, 223, 168, .32);
   border-radius: 999px; overflow: hidden; background: rgba(0, 0, 0, .2);
 }
 .w-lang button {
-  background: none; border: 0; border-radius: 999px; padding: 5px 11px; cursor: pointer;
-  font: 700 11.5px var(--mono); color: var(--glass-fg); letter-spacing: .04em;
+  background: none; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  font: 700 12.5px var(--mono); color: var(--glass-fg); letter-spacing: .04em;
   transition: background .14s, color .14s;
 }
 .w-lang button:hover { background: rgba(255, 255, 255, .14); }
 .w-lang button[aria-pressed="true"] { background: var(--lime); color: #0d2a1e; }
-.down { margin-top: 14px; font: 500 11.5px var(--mono); opacity: .68; }
+.down { margin-top: 18px; font: 500 12.5px var(--mono); opacity: .7; }
 body.ready .welcome .w-body > * { animation: rise .55s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i) * .09s + .12s); }
 
 /* Dock floating moderna */
