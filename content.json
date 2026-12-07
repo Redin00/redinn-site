@@ -11,23 +11,19 @@
   },
   "bio": {
     "en": [
-      "Hi, I'm Redinn. I'm a big IT Enthusiast that likes to build anything he likes, just for fun.",
+      "Hi, I'm Redinn. I'm a big IT Enthusiast and that likes to build anything he likes, just for fun.",
       "I recently graduated at high school in the IT field, though most of the stuff I know was learnt by myself.",
-      "As of today, everything I build is AI-written or AI-assisted, since I think that coding manually in today's world is a \"loss\" of time. Anyway, some time ago (before the big AI era) I built different tools/learning projects entirely by myself, by learning the basis of programming and programming languages, such as C, C#, Java, Rust, Python, and a lil bit of others.",
+      "As of today, everything I build is AI-written or AI-assisted, since I think that coding manually in today's world isn't productive (except for learning purposes and other cases). Anyway, some time ago (before the big AI era) I built different tools/learning projects entirely by myself, by learning the basis of programming and programming languages, such as C, C#, Java, Rust, Python, and a little bit of others.",
       "I like experimenting on everything that arouses my curiosity and can help people. Feel free to reach me at prognitored@proton.me for any question!"
     ],
     "it": [
       "Ciao, sono Redinn. Sono un grande appassionato di informatica a cui piace creare qualsiasi cosa piaccia, solo per divertimento.",
       "Mi sono diplomato da poco al liceo con indirizzo informatico, anche se la maggior parte di ciò che so l’ho imparato da autodidatta.",
-      "Ad oggi, tutto ciò che creo è scritto dall'IA o assistito in gran parte da essa, poiché ritengo che programmare manualmente al giorno d’oggi sia una “perdita” di tempo. Ad ogni modo, qualche tempo fa (prima della grande era dell’IA) ho realizzato diversi strumenti e progetti didattici interamente da solo, imparando le basi della programmazione e dei linguaggi di programmazione, come C, C#, Java, Rust, Python e un po’ di altri.",
+      "Ad oggi, tutto ciò che creo è scritto dall'IA o assistito in gran parte da essa, poiché ritengo che programmare manualmente al giorno d’oggi non sia più produttivo (tranne per apprendimento o casi specifici). Ad ogni modo, qualche tempo fa (prima della grande era dell’IA) ho realizzato diversi strumenti e progetti didattici interamente da solo, imparando le basi della programmazione e dei linguaggi di programmazione, come C, C#, Java, Rust, Python e un po’ di altri.",
       "Mi piace sperimentare su tutto ciò che suscita la mia curiosità e che può aiutare le persone. Non esitate a contattarmi all’indirizzo prognitored@proton.me per qualsiasi domanda!"
     ]
   },
-  "stack": [
-    "JavaScript",
-    "Python",
-    "Linux/Shell"
-  ],
+  "stack": [],
   "email": "prognitored@proton.me",
   "github": "github.com/Redin00",
   "linkedin": "",
@@ -62,19 +58,19 @@
       }
     },
     {
-      "dir": "BT-TagTeam-Web",
+      "dir": "streamapp-rdn",
       "year": 2026,
       "tier": "favorite",
       "tag": [
-        "C",
-        "C++",
+        "Typescript",
         "Python",
-        "+ Others"
+        "Javascript",
+        "Others"
       ],
-      "link": "github.com/Redin00/BT-TagTeam-Web",
+      "link": "github.com/Redin00/streamapp-rdn",
       "desc": {
-        "en": "Porting of the famous Dragon Ball Budokai Tenkaichi 3 game playable through web browser, with the tag team mod, in order to play with more people at the same time. ",
-        "it": "Porting del famoso gioco Dragon Ball Budokai Tenkaichi 3, giocabile direttamente da browser, con aggiunta la tag team mod, per poter giocare con più persone allo stesso momento."
+        "en": "Web app to watch movies and TV series through a netflix-style account system, by relying on the italian streamingcommunity API (vixsrc). Includes many features, such as watch-together.",
+        "it": "Web app per guardare film e serie TV tramite un sistema di account stile netflix, facendo uso dell'API del servizio streamingcommunity (vixsrc). Include diverse funzionalità, tra cui un watch-together."
       }
     },
     {
