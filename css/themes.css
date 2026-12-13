@@ -20,7 +20,8 @@ body[data-os="win7"] {
 body[data-os="win7"] .topbar,
 body[data-os="win7"] .linux-conky,
 body[data-os="win7"] .rofi-pop { display: none !important; }
-body[data-os="win7"] .desk { margin: 6px 8px 0; }
+body[data-os="win7"] .desk { margin: 0; }
+body[data-os="win7"] .desk-icons { left: 10px; top: 10px; }
 
 /* Boot screen "Starting Windows" */
 body[data-os="win7"] .boot,
@@ -279,7 +280,7 @@ body[data-os="win7"] .w-lang button[aria-pressed="true"] { background: #1b6fc2; 
 /* Windows 7 Superbar (Taskbar icon-tiles come win7 reale!) */
 body[data-os="win7"] .dock {
   left: 0; right: 0; bottom: 0; transform: none;
-  width: 100%; height: 40px;
+  width: 100%; max-width: none; height: 40px;
   justify-content: flex-start; align-items: center; gap: 4px; padding: 0 0 0 6px;
   border-radius: 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .62);
   background: linear-gradient(180deg, rgba(110, 175, 228, .55) 0%, rgba(22, 62, 108, .78) 45%, rgba(10, 34, 68, .92) 100%);
@@ -455,8 +456,11 @@ body[data-os="win7"] .vol-pop { right: 56px; width: 220px; }
 
 /* Mobile Win 7 */
 @media (max-width: 759px) {
-  body[data-os="win7"] .desk { margin: 4px 4px 0; }
-  body[data-os="win7"] .dock { padding: 0 0 0 4px; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  body[data-os="win7"] .desk { margin: 0; }
+  body[data-os="win7"] .dock {
+    max-width: none; width: 100%; height: 40px; bottom: 0; border-radius: 0;
+    padding: 0 0 0 4px; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  }
   body[data-os="win7"] .dock::-webkit-scrollbar { display: none; }
   body[data-os="win7"] .start-btn { width: 38px; height: 38px; margin-right: 3px; }
   body[data-os="win7"] #tray-net,
@@ -464,7 +468,7 @@ body[data-os="win7"] .vol-pop { right: 56px; width: 220px; }
   body[data-os="win7"] .tray-peek { display: none; }
   body[data-os="win7"] .dk { width: 38px !important; height: 36px !important; flex: none; }
   body[data-os="win7"] .win,
-  body[data-os="win7"] .win.max { bottom: 44px !important; height: auto !important; border-radius: 6px; }
+  body[data-os="win7"] .win.max { left: 4px !important; right: 4px !important; top: 4px !important; bottom: 44px !important; height: auto !important; border-radius: 6px; }
   body[data-os="win7"] .lights [data-act="close"] { width: 32px; }
   body[data-os="win7"] .welcome { bottom: auto !important; max-height: calc(100% - 54px); border-radius: 6px; }
   body[data-os="win7"] .start-menu { width: calc(100% - 8px); grid-template-columns: 1.25fr 1fr; padding: 6px; gap: 5px; }
